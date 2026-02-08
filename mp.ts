@@ -4,6 +4,7 @@ interface IRage {
     trigger(event: string, ...args: any[]): void;
     events: {
         add(event: string, fn: (...args: any[]) => any): void;
+        call(event: string, fn: (...args: any[]) => any): void;
     };
     debug?: boolean,
 }
@@ -16,12 +17,15 @@ export const mp = ((): IRage => {
         return ({
             debug: true,
             trigger(event, ...args) {
-                console.log('[Rage]', event, JSON.stringify(args));
+                console.log('[Rage/trigger]', event, JSON.stringify(args));
             },
             events: {
                 add(event, fn){
-                    console.log('[Rage/on]', event);
+                    console.log('[Rage/add]', event);
                 },
+                call(event, fn) {
+                    console.log('[Rage/call]', event);
+                }
             },
         })
     }
