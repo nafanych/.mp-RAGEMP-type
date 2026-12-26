@@ -1,16 +1,19 @@
-# RageMP types CEF
+# RAGE:MP CEF Types
 
-Легкая TypeScript-обертка для типизации рейджовых евентов.
+A lightweight TypeScript wrapper for RAGE:MP CEF events. When the RAGE:MP API is unavailable, the wrapper logs event calls to the browser console.
 
-## 📦 Установка
-Скопируйте код и создайте файл, вставив туда этот код (например, `src/utils/rage.ts`).
+## Installation
 
-## 🛠 Использование
+Copy `mp.ts` into your project, for example to `src/utils/rage.ts`.
+
+## Usage
 
 ```typescript
 import { mp } from './utils/rage';
 
-mp.events.add('myEvent', myEvent);
+const myEvent = (message: string) => {
+    console.log(message);
+};
 
-const myEvent = () => {};
+mp.events.add('myEvent', myEvent);
 ```
