@@ -1,32 +1,33 @@
 
-
 interface IRage {
-    trigger(event: string, ...args: any[]): void;
+    trigger(event: string, ...args: unknown[]): void;
     events: {
-        add(event: string, fn: (...args: any[]) => any): void;
-        call(event: string, fn: (...args: any[]) => any): void;
+        add<Args extends unknown[]>(event: string, handler: (...args: Args) => void): void;
+        call(event: string, ...args: unknown[]): void;
     };
-    debug?: boolean,
+    debug?: boolean;
 }
 
-export const mp = ((): IRage => {
+const browserMp: IRage = {
+    debug: true,
 
-    if ('mp' in window){
-        return window.mp as IRage;
-    } else {
-        return ({
-            debug: true,
-            trigger(event, ...args) {
-                console.log('[Rage/trigger]', event, JSON.stringify(args));
-            },
-            events: {
-                add(event, fn){
-                    console.log('[Rage/add]', event);
-                },
-                call(event, fn) {
-                    console.log('[Rage/call]', event);
-                }
-            },
-        })
+    trigger(event, ...args) {
+        console.log('[Rage/trigger]', event, ...args);
+    },
+
+    events: {
+        add(event) {
+            console.log('[Rage/add]', event);
+        },
+
+        call(event, ...args) {
+            console.log('[Rage/call]', event, ...args);
+        }
     }
-})();
+};
+
+const rageWindow = typeof window !== 'undefined'
+    ? window as Window & { mp?: IRage }
+    : undefined;
+
+export const mp = rageWindow?.mp ?? browserMp;
